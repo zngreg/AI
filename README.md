@@ -20,13 +20,21 @@ A .NET 9 worker service that demonstrates a modular forex trading automation sys
    > If restore fails because of offline/air-gapped environments, download the required NuGet packages (`Microsoft.ML`, `Microsoft.ML.AutoML`, `Microsoft.ML.TimeSeries`) when network access is available and restore again.
 
 2. **Configure settings**
-   Update `src/ForexAIAutomation.TradingBot/appsettings.json` or user secrets with your broker credentials, preferred symbols, polling interval, and risk preferences. The default configuration uses simulated data and paper trading.
+   Update `src/ForexAIAutomation.TradingBot/appsettings.json` or user secrets with your broker credentials, preferred symbols, polling interval, and risk preferences.
+   - Keep `TradingBotSettings.ExecutionMode` set to `Simulated` for the built-in random-walk market data and paper trading.
+   - Switch the value to `Oanda` and populate `BrokerIntegrations:Oanda` when you want to connect to a real (practice or live) OANDA account.
 
 3. **Run the bot**
    ```bash
    dotnet run --project src/ForexAIAutomation.TradingBot
    ```
-   The default implementation uses a synthetic market-data generator and paper trading executor so it can run without external dependencies. Replace these adapters with real providers when you are ready to integrate with a broker.
+   The default implementation uses a synthetic market-data generator and paper trading executor so it can run without external dependencies. Set `ExecutionMode` to `Oanda` for live/practice trading once credentials are configured.
+
+### OANDA integration
+
+- Obtain an access token and account id from the OANDA practice or live portal.
+- Add them under `BrokerIntegrations:Oanda` (prefer user secrets or environment variables for production).
+- The bot will automatically switch to the OANDA market data provider and trade executor whenever `TradingBotSettings.ExecutionMode` equals `Oanda`.
 
 ## Training workflow
 
@@ -42,8 +50,7 @@ A .NET 9 worker service that demonstrates a modular forex trading automation sys
 
 ## Next steps
 
-- Replace the simulated market data provider with a real adapter (e.g., REST or WebSocket feed).
-- Implement a broker-specific `ITradeExecutor` for live trading or enhanced paper trading/backtesting.
+- Add integration tests for the OANDA adapters using the practice API sandbox.
 - Add persistence for executed orders, signals, and performance metrics.
 - Extend the ML project with automated retraining, hyper-parameter sweeps, and model evaluation dashboards.
 - Add unit/integration test projects per layer and CI pipelines.

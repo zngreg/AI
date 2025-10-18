@@ -35,6 +35,11 @@
 - Observable via structured logging; future work can add metrics exporters and alerting hooks.
 - Clean separation of concerns allows swapping any provider or strategy without touching other layers.
 
+## Available integrations
+
+- **Simulated (default)** – Random-walk market data with a paper-trade executor for offline experimentation.
+- **OANDA REST** – Real broker connectivity added under `Infrastructure/Brokers/Oanda`. Enables live/practice-account candles and order placement when `TradingBotSettings.ExecutionMode` is set to `Oanda` and credentials are supplied under `BrokerIntegrations:Oanda`.
+
 ## Testing strategy
 
 - Unit test projects per layer (not yet scaffolded) for domain rules and ML pipelines.

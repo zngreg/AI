@@ -43,7 +43,10 @@ public sealed class Worker : BackgroundService
             return;
         }
 
-        _logger.LogInformation("Trading bot started for symbols: {Symbols}", string.Join(", ", symbols));
+        _logger.LogInformation(
+            "Trading bot started in {Mode} mode for symbols: {Symbols}",
+            _settings.ExecutionMode,
+            string.Join(", ", symbols));
 
         while (!stoppingToken.IsCancellationRequested)
         {
